@@ -1,0 +1,89 @@
+1. Write an SQL query to print all Worker details from the Worker table order by FIRST_NAME Ascending and DEPARTMENT Descending. 
+ 
+ANS. SELECT * 
+     FROM Worker 
+     ORDER BY FIRST_NAME ASC, DEPARTMENT DESC;
+
+2.Write an SQL query to print details for Workers with the first names “Vipul” and “Satish” from the Worker table. 
+
+ANS. SELECT * 
+     FROM Worker 
+     WHERE FIRST_NAME IN ('Vipul', 'Satish');
+ 
+3. Write an SQL query to print details of the Workers whose FIRST_NAME ends with ‘h’ an contains six alphabets. 
+
+ANS. SELECT * 
+     FROM Worker 
+     WHERE FIRST_NAME LIKE '_____h';
+
+4. Write an SQL query to print details of the Workers whose SALARY lies between 1. 
+
+ANS. SELECT * 
+     FROM Worker 
+     WHERE SALARY BETWEEN 1 AND 5000;
+
+5. Write an SQL query to fetch duplicate records having matching data in some fields of a table. 
+
+ANS. SELECT FIRST_NAME, DEPARTMENT,COUNT(*) 
+      FROM Worker
+      GROUP BY FIRST_NAME, DEPARTMENT
+      HAVING COUNT(*) > 1;
+
+6. Write an SQL query to show the top 6 records of a table. 
+
+ANS. SELECT * 
+     FROM Worker 
+     LIMIT 6;
+
+7. Write an SQL query to fetch the departments that have less than five people in them
+
+ANS. SELECT DEPARTMENT, COUNT(*) AS num_people
+     FROM Worker
+     GROUP BY DEPARTMENT
+     HAVING COUNT(*) < 5;
+
+8. Write an SQL query to show all departments along with the number of people in there. 
+
+ANS. SELECT DEPARTMENT, COUNT(*) AS num_people
+     FROM Worker
+     GROUP BY DEPARTMENT;
+ 
+9. Write an SQL query to print the name of employees having the highest salary in each
+department
+
+ANS. SELECT FIRST_NAME, DEPARTMENT, SALARY
+    FROM Worker w
+    WHERE SALARY = (   
+        SELECT MAX(SALARY)
+        FROM Worker 
+        WHERE DEPARTMENT = w.DEPARTMENT
+
+
+QUESTION 2- SCHOOL DATABASE (STUDENT TABLE)
+
+1.To display all the recordes from STUDENT table. SELECT*FROM student 
+
+ANS. SELECT * FROM student;
+
+2.To display any name and data of birth from the table STUDENT.SELECT StdName,DOB 
+FROM student;
+
+ANS. SELECT StdName, DOB FROM student;
+
+3.To display all student recorde where percentage is greater of equal to 80 FROM student table. SELECT*FROM student WHERE percentage>80=;
+
+ANS.  SELECT * FROM student WHERE percentage  >= 80;
+
+4.To display student name,stream and percentage where percentage of student is more than 80 SELECT StdName,stream,percentage WHERE percentage>80;
+
+ANS. SELECT StdName, stream, percentage
+     FROM student
+     WHERE percentage > 80;
+     
+ 
+5.To display all records of science students whose percentage is more than 75 form student table.
+SELECT * FORM student WHERE stream = ‘Science’ AND percentage > 75;
+
+ANS. SELECT * 
+     FROM student 
+     WHERE Stream = 'Science' AND Percentage > 75; 
